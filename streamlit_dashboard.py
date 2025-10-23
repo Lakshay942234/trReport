@@ -455,10 +455,7 @@ def main():
         cols = st.columns(2)
         for i, (batch_name, details) in enumerate(display_batches.items()):
             with cols[i % 2]:
-                # Calculate batch health score
-                total = details['total_alerts']
-                critical_pct = (details['by_severity'].get('RED', 0) / total * 100) if total > 0 else 0
-                health_color = "#dc3545" if critical_pct > 50 else "#ffc107" if critical_pct > 25 else "#28a745"
+                
                 
                 st.markdown(f"""
                 <div class="batch-card">
@@ -489,9 +486,7 @@ def main():
                             {', '.join([f"<span class='stat-badge' style='background: #e9ecef; color: #495057;'>{k}: {v}</span>" for k, v in details['by_category'].items()])}
                         </div>
                     </div>
-                    <div style="margin-top: 1rem; padding: 0.8rem; background: {health_color}20; border-radius: 8px; border-left: 4px solid {health_color};">
-                        <strong>Health Score:</strong> {100 - critical_pct:.1f}%
-                    </div>
+                     
                 </div>
                 """, unsafe_allow_html=True)
 
